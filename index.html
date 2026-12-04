@@ -40,22 +40,28 @@ h3{margin:0 0 6px;font-size:19px}
 .chips{display:flex;flex-wrap:wrap;gap:10px}
 .chips span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 16px;font-size:14.5px}
 .videos{margin:0;padding-left:18px;font-size:15px}
+.herogrid{display:flex;gap:40px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.headshot{width:190px;height:190px;border-radius:50%;object-fit:cover;border:4px solid var(--gold)}
+.card img.thumb{width:100%;height:auto;max-height:200px;object-fit:cover;margin:0 0 12px}
+.navbtn{background:var(--gold);color:var(--dark)!important;padding:5px 14px;border-radius:5px;font-weight:600}
+.btn.li{background:var(--gold);color:var(--dark)}
+.mail{font-size:18px;margin:0 0 18px}
 footer{margin-top:60px;padding:26px 0;text-align:center;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
 </style>
 </head>
 <body>
-<nav><div class="wrap"><strong>NICHOLAS VAUGHN</strong><a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div></nav>
+<nav><div class="wrap"><strong>NICHOLAS VAUGHN</strong><a href="#about">About</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#contact">Contact</a><a class="navbtn" href="https://www.linkedin.com/in/nicholas-vaughn-gis">LinkedIn</a></div></nav>
 
-<header class="hero"><div class="wrap">
+<header class="hero"><div class="wrap herogrid"><div>
 <p class="role">GIS Professional · Orange County, CA</p>
 <h1>Nicholas Vaughn</h1>
 <p class="lead">I turn field data into maps and dashboards that people can make decisions from.</p>
-<a class="btn primary" href="#projects">See my work</a><a class="btn ghost" href="#contact">Get in touch</a>
-</div></header>
+<a class="btn li" href="https://www.linkedin.com/in/nicholas-vaughn-gis">LinkedIn</a><a class="btn primary" href="Nicholas_Vaughn_Resume_General.pdf" download>Download resume</a><a class="btn ghost" href="#projects">See my work</a>
+</div><img class="headshot" src="headshot.jpg" alt="Nicholas Vaughn" onerror="this.remove()"></div></header>
 
 <main class="wrap">
 <section id="about"><h2>About</h2>
-<p>I&rsquo;m a GIS professional with a B.A. in Geography from San Diego State University. I&rsquo;ve collected and verified infrastructure data in the field, built maps for executive leadership, and developed interactive dashboards using ArcGIS, Survey123, and Python. I care about accurate data, clear cartography, and maps that serve the people who rely on them.</p></section>
+<p>I&rsquo;m a GIS professional with hands-on experience in field data collection, spatial analysis, and Esri tools. I&rsquo;ve collected and verified infrastructure data in the field, built maps for executive leadership, and developed interactive dashboards using ArcGIS, Survey123, and Python. I hold an A.A. for Transfer in Geography from Santa Ana College and studied Geography at San Diego State University. I care about accurate data, clear cartography, and maps that serve the people who rely on them.</p></section>
 
 <section id="experience"><h2>Experience</h2>
 <div class="job"><h3>Field GIS Technician &middot; D&amp;W Consulting</h3>
@@ -69,11 +75,14 @@ footer{margin-top:60px;padding:26px 0;text-align:center;color:var(--muted);font-
 <li>Wrote articles on GIS and GeoAI, and worked with a cross-functional team on a video campaign to build awareness of GIS.</li></ul></div>
 </section>
 
+<section id="skills"><h2>Skills</h2>
+<div class="chips"><span>ArcGIS</span><span>Esri Field Maps</span><span>Survey123</span><span>ArcGIS Dashboards</span><span>QGIS</span><span>Python</span><span>Jupyter Notebooks</span><span>Field Data Collection</span><span>Matterport</span><span>Spatial Analysis</span><span>Cartography</span><span>Adobe Creative Cloud</span><span>Microsoft Office</span></div></section>
+
 <section id="projects"><h2>Projects</h2>
 <div class="grid">
 <div class="card"><h3>COVID-19 Hotline Dashboard</h3><p>An interactive ArcGIS Dashboard built with Survey123 to visualize hotline data for public health response, including questionnaire design and dashboard configuration.</p><a href="https://sdsugeo.maps.arcgis.com/apps/dashboards/77739724f7b8411a80767591d5e817f2">View dashboard &rarr;</a></div>
-<div class="card"><h3>Urban Accident Mapping</h3><p>Used Python and Jupyter Notebooks to map accident patterns in San Diego and identify high-risk areas for urban planning.</p></div>
-<div class="card"><h3>Brownfields Housing Proposal</h3><p>With SDSU&rsquo;s SAGE Project, helped pitch a mixed-use housing development in National City&rsquo;s historic district using SketchUp and GIS tools.</p></div>
+<div class="card"><h3>Urban Accident Mapping</h3><p>Used Python and Jupyter Notebooks to map accident patterns in San Diego and identify high-risk areas for urban planning.</p><a href="exercise2-3.pdf">View analysis &rarr;</a></div>
+<div class="card"><img class="thumb" src="project-scope.jpg" alt="Brownfields project scope map" loading="lazy" onerror="this.remove()"><h3>Brownfields Housing Proposal</h3><p>With SDSU&rsquo;s SAGE Project, helped pitch a mixed-use housing development in National City&rsquo;s historic district using SketchUp and GIS tools.</p></div>
 <div class="card"><h3>GeoAI Article</h3><p>Wrote &ldquo;5 Companies Deploying Cutting-Edge GeoAI&rdquo; for Bootcamp GIS.</p><a href="https://bootcampgis.com/5-companies-deploying-cutting-edge-geoai/">Read article &rarr;</a></div>
 <div class="card"><h3>GIS Video Campaign</h3><p>Short videos for Bootcamp GIS showing GIS at work in different industries.</p>
 <ul class="videos">
@@ -82,16 +91,16 @@ footer{margin-top:60px;padding:26px 0;text-align:center;color:var(--muted);font-
 <li><a href="https://www.tiktok.com/@bootcampgis/video/7444644310651309354">GIS in Sports</a></li>
 <li><a href="https://www.tiktok.com/@bootcampgis/video/7460954413994216750">Wildfire Management</a></li>
 <li><a href="https://www.tiktok.com/@bootcampgis/video/7456126549666909486">Urban Planning</a></li></ul></div>
-<div class="card"><h3>Sargassum Blooms off Cancun</h3><p>A year-long analysis (April 2024&ndash;April 2025) using Sentinel-2 imagery to track coastal vegetation and sargassum influx near Cancun and Isla Mujeres in ENVI, with NDVI time series animated to show impacts on an area that depends on beach tourism.</p><a href="592_Final_Vaughn.pdf">View project PDF &rarr;</a></div>
+<div class="card"><img class="thumb" src="sargassum-thumb.jpg" alt="True-color and NDVI maps of Cancun, May 2024" loading="lazy"><h3>Sargassum Blooms off Cancun</h3><p>A year-long analysis (April 2024&ndash;April 2025) using Sentinel-2 imagery to track coastal vegetation and sargassum influx near Cancun and Isla Mujeres in ENVI, with NDVI time series animated to show impacts on an area that depends on beach tourism.</p><a href="592_Final_Vaughn.pdf">View project PDF &rarr;</a></div>
 </div></section>
 
-<section id="skills"><h2>Skills</h2>
-<div class="chips"><span>ArcGIS</span><span>Survey123</span><span>ArcGIS Dashboards</span><span>QGIS</span><span>Python</span><span>Jupyter Notebooks</span><span>Field Data Collection</span><span>Spatial Analysis</span><span>Cartography</span><span>Adobe Creative Cloud</span><span>Microsoft Office</span></div></section>
+
 
 <section id="contact"><h2>Contact</h2>
 <p>Interested in working together or learning more? I&rsquo;d be glad to hear from you.</p>
-<a class="btn primary" href="mailto:nickvaughn66@gmail.com">Email me</a><a class="btn ghost" style="color:var(--dark);border-color:var(--dark)" href="https://www.linkedin.com/in/nicholas-vaughn-/">LinkedIn</a></section>
+<p class="mail">Email: <a href="mailto:nickvaughn66@gmail.com">nickvaughn66@gmail.com</a></p>
+<a class="btn li" href="https://www.linkedin.com/in/nicholas-vaughn-gis">Connect on LinkedIn</a><a class="btn primary" href="Nicholas_Vaughn_Resume_General.pdf" download>Download resume</a><a class="btn ghost" style="color:var(--dark);border-color:var(--dark)" href="mailto:nickvaughn66@gmail.com">Email me</a></section>
 </main>
-<footer>&copy; 2026 Nicholas Vaughn</footer>
+<footer>&copy; 2026 Nicholas Vaughn &nbsp;&middot;&nbsp; <a href="https://www.linkedin.com/in/nicholas-vaughn-gis">LinkedIn</a></footer>
 </body>
 </html>
