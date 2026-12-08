@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cartography Gallery</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@400;500;700&family=Fira+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a neutral black frame (header, footer) around full-bleed sections; every plate sets its own theme tokens, so the page itself shows range. */
+:root {
+  --chrome-bg: #0d0d0d; --chrome-ink: #eee9dd; --chrome-muted: #9a9486; --chrome-line: #2b2b2b; --chrome-accent: #f2c14e;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { background: var(--chrome-bg); }
+body { margin: 0; background: var(--chrome-bg); color: var(--chrome-ink); font-family: "Fira Sans", system-ui, -apple-system, "Segoe UI", sans-serif; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+a { color: var(--chrome-accent); }
+a:focus-visible, button:focus-visible { outline: 2px solid #f2c14e; outline-offset: 3px; }
+.wrap { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+
+header.top { padding: 56px 0 36px; }
+.eyebrow { font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: var(--chrome-muted); margin: 0 0 14px; }
+h1 { font-family: "Helvetica Neue", Helvetica, Arial, "Liberation Sans", sans-serif; font-weight: 700; letter-spacing: -.02em; font-size: clamp(40px, 8vw, 92px); line-height: 1; margin: 0; text-wrap: balance; }
+h1 span { color: var(--chrome-accent); }
+.intro { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 40px; margin-top: 28px; align-items: end; }
+.intro p { margin: 0; max-width: 62ch; color: #cfc9ba; font-size: 17px; }
+.who { font-size: 14px; color: var(--chrome-muted); border-left: 2px solid var(--chrome-accent); padding-left: 16px; }
+.who strong { color: var(--chrome-ink); font-weight: 600; }
+.index { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 30px 0 0; padding: 0; list-style: none; font-size: 13px; }
+.index a { color: var(--chrome-muted); text-decoration: none; border-bottom: 1px solid transparent; }
+.index a:hover { color: var(--chrome-ink); border-color: var(--chrome-accent); }
+.index .soon { color: #6b665a; }
+
+/* ---------- plates: each one reads its own tokens ---------- */
+.plate { background: var(--bg); color: var(--ink); font-family: var(--text); padding: 72px 0 64px; scroll-margin-top: 0; }
+.plate a { color: var(--accent); }
+.plate-head { display: flex; align-items: baseline; gap: 18px; margin-bottom: 22px; flex-wrap: wrap; }
+.num { font-family: var(--display); color: var(--accent); font-size: 18px; letter-spacing: .1em; font-weight: var(--dw); }
+.plate h2 { font-family: var(--display); font-weight: var(--dw); font-size: clamp(28px, 4.2vw, 48px); line-height: 1.05; margin: 0; text-wrap: balance; text-transform: var(--case); letter-spacing: var(--track); }
+.frame { display: block; width: 100%; padding: 0; margin: 0; border: var(--bw) solid var(--line); background: var(--panel); cursor: zoom-in; position: relative; }
+.frame img { display: block; width: 100%; height: auto; }
+.frame .hint { position: absolute; right: 12px; bottom: 12px; background: var(--bg); border: 1px solid var(--line); color: var(--ink); font: 500 12px var(--text); letter-spacing: .06em; padding: 5px 10px; }
+.caption { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; border: var(--bw) solid var(--line); background: var(--panel); }
+.caption div { padding: 18px 22px 20px; border-left: 1px solid var(--line); }
+.caption div:first-child { border-left: 0; }
+.caption dt { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; font-weight: 700; }
+.caption dd { margin: 0; font-size: 15px; color: var(--ink); opacity: .9; }
+.note { font-family: "Crimson Text", Georgia, serif; font-style: italic; color: var(--muted); font-size: 16px; margin: 14px 0 0; max-width: 90ch; }
+.companion { margin-top: 32px; }
+.companion .label { font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px; }
+
+/* layout: stack = image, then caption row */
+.layout-stack .caption { border-top: 0; }
+/* layout: above = caption row first, then image */
+.layout-above .caption { border-bottom: 0; }
+/* layout: side = image left, caption column right */
+.layout-side .body { display: grid; grid-template-columns: minmax(0, 2.4fr) minmax(0, 1fr); gap: 28px; align-items: start; }
+.layout-side .caption { grid-template-columns: 1fr; }
+.layout-side .caption div { border-left: 0; border-top: 1px solid var(--line); }
+.layout-side .caption div:first-child { border-top: 0; }
+
+.pending { background: var(--panel); border: 1px dashed var(--line); padding: 24px 28px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 18px; align-items: center; }
+.pending p { margin: 0; max-width: 70ch; color: var(--ink); opacity: .85; }
+.pending .look { display: block; margin-top: 6px; font-size: 13px; color: var(--muted); }
+.pending .tag { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; border: 1px solid var(--line); color: var(--muted); padding: 5px 12px; white-space: nowrap; }
+.plate.is-pending { padding: 40px 0; }
+
+footer { padding: 48px 0 64px; color: var(--chrome-muted); font-size: 14px; }
+footer .row { display: flex; flex-wrap: wrap; gap: 14px 40px; justify-content: space-between; }
+footer p { margin: 0; }
+
+.lightbox { position: fixed; inset: 0; background: rgba(8,8,8,.96); display: none; z-index: 10; padding: 16px; overflow: auto; }
+.lightbox.open { display: block; }
+.lightbox img { display: block; max-width: none; width: min(2600px, 220vw); height: auto; margin: 0 auto; }
+.lightbox .close { position: fixed; top: 14px; right: 14px; background: #1b1b1b; color: #eee9dd; border: 1px solid #444; font: 500 14px "Fira Sans", sans-serif; padding: 8px 14px; cursor: pointer; z-index: 11; }
+.lightbox .tip { position: fixed; left: 16px; bottom: 14px; font-size: 12px; color: #9a9486; background: rgba(13,13,13,.85); padding: 4px 10px; z-index: 11; }
+
+@media (max-width: 820px) {
+  .intro { grid-template-columns: 1fr; gap: 24px; }
+  .caption { grid-template-columns: 1fr; }
+  .caption div { border-left: 0; border-top: 1px solid var(--line); }
+  .caption div:first-child { border-top: 0; }
+  .layout-side .body { grid-template-columns: 1fr; }
+  .pending { grid-template-columns: 1fr; }
+  .wrap { padding: 0 16px; }
+}
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <p class="eyebrow">Portfolio · GIS and spatial analysis</p>
+    <h1>Cartography <span>Gallery</span></h1>
+    <div class="intro">
+      <p>A collection of maps I've designed around Southern California. Each one answers a different question, so each has a style suited to its subject.</p>
+      <div class="who"><strong>Nick Vaughn</strong><br>GIS professional, Orange County, California</div>
+    </div>
+    <ul class="index" id="index" aria-label="Plates"></ul>
+  </div>
+</header>
+
+<main id="plates"></main>
+
+<footer>
+  <div class="wrap">
+    <div class="row">
+      <p>Maps exported at 300 dpi. Click any map to zoom.</p>
+      <p>Contact: <a href="mailto:nickvaughn66@gmail.com">nickvaughn66@gmail.com</a></p>
+    </div>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged map">
+  <button class="close" id="lbClose" type="button">Close (Esc)</button>
+  <span class="tip">Scroll to pan</span>
+  <img id="lbImg" alt="">
+</div>
+
+<script>
+/* To add a map: copy a "done" entry, drop the JPEG next to this file, pick a theme and layout, edit the text.
+   Status "soon" shows a themed placeholder; delete those entries to hide them.
+   layout: "stack" (caption under image) | "above" (caption over image) | "side" (caption beside image). */
+const THEMES = {
+  night:     { bg:"#06101a", panel:"#0b1a26", line:"#24404e", ink:"#e9f2f5", muted:"#8fb0bc", accent:"#f2c14e", display:"'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif", dw:700, text:"'Fira Sans', sans-serif", bw:"1px", cs:"none", tr:"-.015em" },
+  paper:     { bg:"#f1ecdf", panel:"#fbf8f0", line:"#141414", ink:"#141414", muted:"#6b6558", accent:"#d7263d", display:"'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif", dw:700, text:"'DM Sans', sans-serif", bw:"2px", cs:"uppercase", tr:"-.01em" },
+  analytic:  { bg:"#ffffff", panel:"#f4f5f8", line:"#d3d8e0", ink:"#1b1f24", muted:"#5b6572", accent:"#6a3d9a", display:"'DM Sans', sans-serif", dw:700, text:"'DM Sans', sans-serif", bw:"1px", cs:"none", tr:"-.01em" },
+  blueprint: { bg:"#0b3a6b", panel:"#0e4580", line:"#6a9fd4", ink:"#e6f3ff", muted:"#a9c9ea", accent:"#ffd166", display:"'IBM Plex Mono', monospace", dw:600, text:"'DM Sans', sans-serif", bw:"1px", cs:"uppercase", tr:".02em" },
+  imagery:   { bg:"#1b1a18", panel:"#262421", line:"#46423b", ink:"#efeadf", muted:"#a39c8d", accent:"#e0a458", display:"'Bitter', Georgia, serif", dw:700, text:"'Fira Sans', sans-serif", bw:"1px", cs:"none", tr:"0" },
+  directory: { bg:"#ebe3d8", panel:"#f6f0e7", line:"#cdbfae", ink:"#2b2420", muted:"#7a6b5c", accent:"#8c5e3c", display:"'Crimson Text', Georgia, serif", dw:600, text:"'DM Sans', sans-serif", bw:"1px", cs:"none", tr:"0" }
+};
+const PLATES = [
+  {
+    id: "native-settlements", num: "01", status: "done", theme: "night", layout: "stack",
+    title: "Southern California's Original Neighborhoods",
+    image: "01-map.jpg",
+    alt: "Dark map of Southern California showing Native American village sites colored by nation, with halos sized by documented years of occupation and present-day reservations marked in gold.",
+    objective: "Show where the Tongva, Acjachemen, Luiseño, Cahuilla, Kumeyaay, Serrano and Chumash lived, and how long people have lived at each village site that has a published date.",
+    tools: "Python (GeoPandas, Matplotlib, pyproj, Shapely), Natural Earth base data, California Albers (EPSG:3310).",
+    skill: "Cartographic design in code: sized symbols, hand-placed labels, locator inset, scale bar, north arrow, legend and title block to publication standard.",
+    note: "Village locations are approximate. Occupation dates come from tribal, state-park and academic sources and mix archaeological and oral-history evidence.",
+    companion: {
+      label: "Companion chart · Plate 01b",
+      image: "01-timeline.jpg",
+      alt: "Bar chart of documented occupation at five Southern California village sites and three nations, with world-history reference lines."
+    }
+  },
+  {
+    id: "density-homelessness", num: "02", status: "done", theme: "analytic", layout: "stack",
+    title: "Where Density Meets Homelessness",
+    image: "02-map.jpg",
+    alt: "White map of Los Angeles County with one dot per census tract, colored on a purple-to-teal three-by-three grid that combines residents per square mile with people experiencing homelessness counted per 1,000 residents, with an enlarged inset of central Los Angeles.",
+    objective: "Show where crowded neighborhoods and high homeless counts overlap across Los Angeles County, tract by tract, using the 2025 Homeless Count.",
+    tools: "Python (pandas, GeoPandas, Matplotlib), LAHSA 2025 tract counts, 2020 Census population, land area and TIGER/Line tract points, Natural Earth, California Albers (EPSG:3310).",
+    skill: "Bivariate classification: joining two datasets on census tract IDs, rebuilding split tracts, setting class breaks, and designing a 3 x 3 color legend that reads at a glance.",
+    note: "Counts are people LAHSA actually counted on the street, in safe parking and in shelters, not LAHSA's published estimates. Long Beach, Glendale and Pasadena run their own counts and are not included."
+  },
+  { id: "network-buffer", num: "03", status: "soon", theme: "blueprint", layout: "side", title: "Network vs. Buffer",
+    text: "A 1-mile straight-line ring beside a true 15-minute walk and drive area from an Orange County landmark.",
+    look: "Planned look: blueprint, monospaced type, thin technical linework." },
+  {
+    id: "growth", num: "04", status: "done", theme: "imagery", layout: "stack",
+    title: "Irvine Fills In",
+    image: "04-map.jpg",
+    alt: "Two matching dark maps of central Orange County census tracts, 2010 and 2020, shaded by residents per square mile, with tracts that gained 3,000 or more residents filled in amber around the Great Park.",
+    objective: "Show how the former El Toro Marine base and the land around it turned into neighborhoods between the 2010 and 2020 Census.",
+    tools: "Python (pandas, GeoPandas, Matplotlib), 2010 and 2020 Census tract population, TIGER/Line boundaries and centre points, Natural Earth, California Albers (EPSG:3310).",
+    skill: "Change mapping across census years: putting 2020 counts onto 2010 tract lines so both panels compare one to one, with color used only where growth happened.",
+    note: "The tract holding the Great Park went from 549 residents in 2010 to 16,710 in 2020. 2020 residents are placed in the 2010 tract that holds each 2020 tract's centre point."
+  },
+  {
+    id: "venues", num: "05", status: "done", theme: "paper", layout: "above",
+    title: "Ten Miles to the Game",
+    image: "05-map.jpg",
+    alt: "Printed-poster style map of Southern California with ten-mile rings around ten NFL, NBA, NHL, MLB and MLS venues, colored by league, beside a black scoreboard panel listing how many residents live within ten miles of each venue.",
+    objective: "Count how many Southern Californians live within ten miles of each pro venue, and how much of the region is in range of more than one.",
+    tools: "Python (GeoPandas, Shapely, Matplotlib), 2020 Census tract population and TIGER/Line centre points, Natural Earth, California Albers (EPSG:3310).",
+    skill: "Buffer and overlay analysis: building distance rings, clipping them to the coast, summing population inside each ring and finding overlaps.",
+    note: "Rings are straight-line distance, not driving time. A residents total counts every tract whose centre point falls inside the ring."
+  },
+  {
+    id: "fashion-island", num: "06", status: "done", theme: "directory", layout: "stack",
+    title: "Trash Receptacles, Fashion Island",
+    image: "06-map.jpg",
+    alt: "Site plan of Fashion Island inside its ring road with lettered tenant areas, pink and lavender service zones, red, blue and green receptacle pins, and callouts listing trash, recycling and organics containers and pickup days for each area.",
+    objective: "Show crews and property managers where every trash, recycling and organics receptacle sits at Fashion Island, and how often each is serviced.",
+    tools: "Original: annotated site plan of receptacle locations. Clean-up: Python (OpenCV, Matplotlib) to sharpen linework and fills, with every callout retyped.",
+    skill: "Operations mapping: presenting 67 receptacles across 15 service areas, with counts and pickup schedules, clearly on one sheet.",
+    note: "Restored from the original scanned map: same layout and colors, with cleaner lines and crisp text."
+  }
+];
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const plates = document.getElementById("plates");
+const index = document.getElementById("index");
+const css = t => `--bg:${t.bg};--panel:${t.panel};--line:${t.line};--ink:${t.ink};--muted:${t.muted};--accent:${t.accent};--display:${t.display};--dw:${t.dw};--text:${t.text};--bw:${t.bw};--case:${t.cs};--track:${t.tr}`;
+const frameBtn = (src, alt, label, lazy) => `<button class="frame" type="button" data-src="${src}" data-alt="${esc(alt)}" aria-label="Enlarge ${esc(label)}"><img src="${src}" alt="${esc(alt)}"${lazy ? ' loading="lazy"' : ""}><span class="hint">Click to zoom</span></button>`;
+
+PLATES.forEach(p => {
+  const li = document.createElement("li");
+  li.innerHTML = p.status === "done"
+    ? `<a href="#${p.id}">${p.num} ${esc(p.title)}</a>`
+    : `<span class="soon">${p.num} ${esc(p.title)} · in production</span>`;
+  index.appendChild(li);
+
+  const t = THEMES[p.theme], s = document.createElement("section");
+  s.id = p.id; s.setAttribute("style", css(t));
+  const head = `<div class="plate-head"><span class="num">PLATE ${p.num}</span><h2>${esc(p.title)}</h2></div>`;
+  if (p.status === "done") {
+    s.className = `plate layout-${p.layout}`;
+    const cap = `<dl class="caption">
+        <div><dt>Objective</dt><dd>${esc(p.objective)}</dd></div>
+        <div><dt>Tools</dt><dd>${esc(p.tools)}</dd></div>
+        <div><dt>Key skill</dt><dd>${esc(p.skill)}</dd></div></dl>`;
+    const img = frameBtn(p.image, p.alt, p.title, false);
+    const body = p.layout === "above" ? cap + img : img + cap;
+    s.innerHTML = `<div class="wrap">${head}${p.layout === "side" ? `<div class="body">${img}${cap}</div>` : body}
+      ${p.note ? `<p class="note">${esc(p.note)}</p>` : ""}
+      ${p.companion ? `<div class="companion"><p class="label">${esc(p.companion.label)}</p>${frameBtn(p.companion.image, p.companion.alt, "companion chart", true)}</div>` : ""}</div>`;
+  } else {
+    s.className = "plate is-pending";
+    s.innerHTML = `<div class="wrap">${head}<div class="pending"><p>${esc(p.text)}<span class="look">${esc(p.look)}</span></p><span class="tag">In production</span></div></div>`;
+  }
+  plates.appendChild(s);
+});
+
+const lb = document.getElementById("lightbox"), lbImg = document.getElementById("lbImg"), lbClose = document.getElementById("lbClose");
+let opener = null;
+function openLb(btn) { opener = btn; lbImg.src = btn.dataset.src; lbImg.alt = btn.dataset.alt; lb.classList.add("open"); lb.scrollTo(0, 0); lbClose.focus(); }
+function closeLb() { lb.classList.remove("open"); lbImg.removeAttribute("src"); if (opener) opener.focus(); }
+plates.addEventListener("click", e => { const b = e.target.closest(".frame"); if (b) openLb(b); });
+lbClose.addEventListener("click", closeLb);
+document.addEventListener("keydown", e => { if (e.key === "Escape" && lb.classList.contains("open")) closeLb(); });
+</script>
+</body>
+</html>
