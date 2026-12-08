@@ -39,6 +39,10 @@ h3{margin:0 0 6px;font-size:19px}
 .job li{margin-bottom:4px}
 .chips{display:flex;flex-wrap:wrap;gap:10px}
 .chips span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 16px;font-size:14.5px}
+.skillgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.skillgrid h3{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--copper);margin:0 0 12px}
+.skillgrid .chips{gap:8px}
+.skillgrid .chips span{background:var(--bg);font-size:14px;padding:5px 13px}
 .videos{margin:0;padding-left:18px;font-size:15px}
 .herogrid{display:flex;gap:40px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .headshot{width:190px;height:190px;border-radius:50%;object-fit:cover;border:4px solid var(--gold)}
@@ -110,7 +114,12 @@ footer{margin-top:60px;padding:26px 0;text-align:center;color:var(--muted);font-
 </section>
 
 <section id="skills"><h2>Skills</h2>
-<div class="chips"><span>ArcGIS</span><span>Esri Field Maps</span><span>Survey123</span><span>ArcGIS Dashboards</span><span>QGIS</span><span>Python</span><span>Jupyter Notebooks</span><span>Field Data Collection</span><span>Matterport</span><span>Spatial Analysis</span><span>Cartography</span><span>Adobe Creative Cloud</span><span>Microsoft Office</span></div></section>
+<div class="skillgrid">
+<div class="card"><h3>GIS Software</h3><div class="chips"><span>ArcGIS Pro</span><span>ArcGIS Online</span><span>ArcGIS Dashboards</span><span>Geodatabase Management</span></div></div>
+<div class="card"><h3>Field Data Collection</h3><div class="chips"><span>Esri Field Maps</span><span>Survey123</span><span>Matterport</span><span>Field Verification</span></div></div>
+<div class="card"><h3>Analysis &amp; Code</h3><div class="chips"><span>Spatial Analysis</span><span>Python</span><span>Jupyter Notebooks</span><span>ENVI</span></div></div>
+<div class="card"><h3>Design &amp; Communication</h3><div class="chips"><span>Cartography</span><span>Adobe Creative Cloud</span><span>SketchUp</span><span>Microsoft Office</span></div></div>
+</div></section>
 
 <section id="projects"><h2>Projects</h2>
 <div class="grid">
