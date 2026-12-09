@@ -161,7 +161,7 @@ footer{margin-top:60px;padding:26px 0;text-align:center;color:var(--muted);font-
     body.classList.toggle('gal', gal);
     tab.classList.toggle('on', gal);
     if (gal) {
-      if (!frame.getAttribute('src')) frame.src = 'cartography.html';
+      if (!frame.getAttribute('src')) frame.src = 'cartography.html?v=6'; // bump v after each gallery change so browsers skip old copies
       fit();
       window.scrollTo(0, 0);
     } else if (h) {
