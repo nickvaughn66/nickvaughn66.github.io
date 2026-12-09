@@ -48,6 +48,9 @@ h1 span { color: var(--chrome-accent); }
 .caption dt { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; font-weight: 700; }
 .caption dd { margin: 0; font-size: 15px; color: var(--ink); opacity: .9; }
 .note { font-family: "Crimson Text", Georgia, serif; font-style: italic; color: var(--muted); font-size: 16px; margin: 14px 0 0; max-width: 90ch; }
+.embed { border: var(--bw) solid var(--line); background: var(--panel); }
+.embed iframe { display: block; width: 100%; height: min(80vh, 760px); min-height: 500px; border: 0; }
+.open { margin: 10px 0 0; font-size: 14px; }
 .companion { margin-top: 32px; }
 .companion .label { font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px; }
 
@@ -185,6 +188,13 @@ const PLATES = [
     objective: "Show crews and property managers where every trash, recycling and organics receptacle sits at Fashion Island, and how often each is serviced.",
     tools: "Annotated site plan of receptacle locations.",
     skill: "Operations mapping: presenting 67 receptacles across 15 service areas, with counts and pickup schedules, clearly on one sheet."
+  },
+  {
+    id: "hamburg", num: "06", status: "done", theme: "imagery", layout: "stack",
+    title: "Hamburg",
+    embed: "https://storymaps.arcgis.com/stories/66f6f3b40a7346ecb8006bd7ad855de6",
+    alt: "ArcGIS StoryMap about Hamburg, Germany",
+    note: "A deeply cultural, trailblazing city, leading the way in terms of sustainability, happiness, and walkability. Interactive ArcGIS StoryMap: scroll inside the frame, or open it full screen."
   }
 ];
 
@@ -206,11 +216,13 @@ PLATES.forEach(p => {
   const head = `<div class="plate-head"><span class="num">PLATE ${p.num}</span><h2>${esc(p.title)}</h2></div>`;
   if (p.status === "done") {
     s.className = `plate layout-${p.layout}`;
-    const cap = `<dl class="caption">
+    const cap = p.objective ? `<dl class="caption">
         <div><dt>Objective</dt><dd>${esc(p.objective)}</dd></div>
         <div><dt>Tools</dt><dd>${esc(p.tools)}</dd></div>
-        <div><dt>Key skill</dt><dd>${esc(p.skill)}</dd></div></dl>`;
-    const img = frameBtn(p.image, p.alt, p.title, false);
+        <div><dt>Key skill</dt><dd>${esc(p.skill)}</dd></div></dl>` : "";
+    const img = p.embed
+      ? `<div class="embed"><iframe src="${p.embed}" title="${esc(p.alt)}" loading="lazy" allowfullscreen allow="geolocation; fullscreen"></iframe></div><p class="open"><a href="${p.embed}" target="_blank" rel="noopener">Open StoryMap full screen &#8599;</a></p>`
+      : frameBtn(p.image, p.alt, p.title, false);
     const body = p.layout === "above" ? cap + img : img + cap;
     s.innerHTML = `<div class="wrap">${head}${p.layout === "side" ? `<div class="body">${img}${cap}</div>` : body}
       ${p.note ? `<p class="note">${esc(p.note)}</p>` : ""}
