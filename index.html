@@ -6,7 +6,7 @@
 <title>Nicholas Vaughn – GIS Professional</title>
 <meta name="description" content="Nicholas Vaughn: GIS professional in Orange County, CA. Field data collection, spatial analysis, cartography, and dashboards.">
 <style>
-:root{color-scheme:light;--bg:#E8DAB2;--card:#FBF7EA;--ink:#3B2616;--muted:#5E4A3A;--dark:#6B4226;--teal:#A45A3D;--copper:#A45A3D;--gold:#D9BF77;--line:#C4B6A6}
+:root{color-scheme:light;--bg:#EFE6D6;--card:#FBF8F2;--ink:#12302F;--muted:#44575A;--dark:#0B4447;--teal:#0E6B6E;--copper:#AE3133;--gold:#E3CBA0;--line:#D3C6AF}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
@@ -15,14 +15,17 @@ a{color:var(--teal)}
 nav{position:sticky;top:0;z-index:5;background:var(--dark);border-bottom:3px solid var(--gold)}
 nav .wrap{display:flex;gap:22px;align-items:center;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
 nav strong{color:#fff;letter-spacing:.08em;font-size:15px;margin-right:auto}
-nav a{color:#F1E6C8;text-decoration:none;font-size:14px}
+nav a{color:#E4F0EE;text-decoration:none;font-size:14px}
 nav a:hover{color:var(--gold)}
+nav a.home{margin-right:auto}nav a.home strong{margin-right:0}nav a.home:hover strong{color:var(--gold)}
 header.hero{background:var(--dark);border-bottom:3px solid var(--copper);color:#fff;padding:78px 0 70px}
 .hero h1{margin:0 0 6px;font-size:clamp(34px,7vw,54px);letter-spacing:.02em;line-height:1.1}
 .hero .role{color:var(--gold);letter-spacing:.12em;font-size:13px;text-transform:uppercase;margin:0 0 18px}
-.hero p.lead{max-width:600px;margin:0 0 26px;color:#F1E6C8;font-size:19px}
+.hero p.lead{max-width:600px;margin:0 0 26px;color:#E4F0EE;font-size:19px}
 .btn{display:inline-block;padding:11px 22px;border-radius:6px;text-decoration:none;font-weight:600;font-size:15px;margin:0 10px 10px 0}
 .btn.primary{background:var(--copper);color:#fff}
+.banner{display:block;width:100%;height:clamp(110px,22vw,300px);object-fit:cover;object-position:center 40%;border-bottom:4px solid var(--copper)}
+.btn.primary:hover{background:#C2393B}
 .btn.ghost{border:1px solid var(--gold);color:#fff}
 section{padding:54px 0 6px}
 h2{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--dark);margin:0 0 20px;padding-bottom:8px;border-bottom:2px solid var(--gold)}
@@ -50,46 +53,47 @@ h3{margin:0 0 6px;font-size:19px}
 .navbtn{background:var(--gold);color:var(--dark)!important;padding:5px 14px;border-radius:5px;font-weight:600}
 .btn.li{background:var(--gold);color:var(--dark)}
 .mail{font-size:18px;margin:0 0 18px}
-.lightbox{display:none;position:fixed;inset:0;z-index:20;background:rgba(40,24,12,.92);align-items:center;justify-content:center;padding:24px}
+.lightbox{display:none;position:fixed;inset:0;z-index:20;background:rgba(4,30,32,.92);align-items:center;justify-content:center;padding:24px}
 .lightbox:target{display:flex}
 .lightbox img{max-width:100%;max-height:100%;border-radius:8px;border:3px solid var(--gold);background:#fff}
 .lightbox .close{position:absolute;top:14px;right:22px;color:#fff;font-size:38px;line-height:1;text-decoration:none}
 .slideshow{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
-.stage{position:relative;background:#2b1a0e;border-radius:8px;height:min(62vh,480px);display:flex;align-items:center;justify-content:center;overflow:hidden;touch-action:pan-y;outline:none}
+.stage{position:relative;background:#062A2C;border-radius:8px;height:min(62vh,480px);display:flex;align-items:center;justify-content:center;overflow:hidden;touch-action:pan-y;outline:none}
 .slide{display:none;width:100%;height:100%;margin:0;align-items:center;justify-content:center}
 .slide.active{display:flex}
 .slide img{max-width:100%;max-height:100%;object-fit:contain;cursor:zoom-in}
-.snav{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:42px;height:42px;border-radius:50%;border:0;background:rgba(251,247,234,.92);color:var(--dark);font-size:28px;line-height:1;cursor:pointer}
+.snav{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:42px;height:42px;border-radius:50%;border:0;background:rgba(251,248,242,.92);color:var(--dark);font-size:28px;line-height:1;cursor:pointer}
 .snav.prev{left:10px}.snav.next{right:10px}
-.mcount{position:absolute;left:12px;top:10px;z-index:2;background:rgba(43,26,14,.75);color:#fff;font-size:13px;padding:2px 10px;border-radius:999px}
-.mhint{position:absolute;right:12px;top:10px;z-index:2;background:rgba(43,26,14,.75);color:#F1E6C8;font-size:13px;padding:2px 10px;border-radius:999px}
+.mcount{position:absolute;left:12px;top:10px;z-index:2;background:rgba(4,30,32,.75);color:#fff;font-size:13px;padding:2px 10px;border-radius:999px}
+.mhint{position:absolute;right:12px;top:10px;z-index:2;background:rgba(4,30,32,.75);color:#E4F0EE;font-size:13px;padding:2px 10px;border-radius:999px}
 .mcap{margin:12px 2px 6px;font-size:15.5px;color:var(--ink)}
 .mthumbs{display:flex;gap:8px;overflow-x:auto;padding:6px 2px 4px}
-.mthumb{flex:0 0 auto;width:88px;height:58px;border:2px solid transparent;border-radius:6px;padding:0;background:#2b1a0e;cursor:pointer;opacity:.65}
+.mthumb{flex:0 0 auto;width:88px;height:58px;border:2px solid transparent;border-radius:6px;padding:0;background:#062A2C;cursor:pointer;opacity:.65}
 .mthumb.active{border-color:var(--copper);opacity:1}
 .mthumb img{width:100%;height:100%;object-fit:cover;border-radius:4px;display:block}
-#viewer{display:none;position:fixed;inset:0;z-index:50;background:rgba(30,18,10,.96);align-items:center;justify-content:center;touch-action:none;overflow:hidden}
+#viewer{display:none;position:fixed;inset:0;z-index:50;background:rgba(4,24,26,.96);align-items:center;justify-content:center;touch-action:none;overflow:hidden}
 #viewer.open{display:flex}
 #viewer img{max-width:92vw;max-height:84vh;object-fit:contain;transform-origin:center center;user-select:none;-webkit-user-drag:none;cursor:grab;background:#fff;border-radius:4px}
 .vctl{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:3}
 .vctl button,.vclose{border:0;border-radius:8px;background:var(--gold);color:var(--dark);font-size:20px;font-weight:700;min-width:44px;height:44px;cursor:pointer}
 .vclose{position:absolute;top:14px;right:16px;z-index:3}
-.vcap{position:absolute;top:18px;left:18px;right:80px;color:#F1E6C8;font-size:15px;z-index:3}
+.vcap{position:absolute;top:18px;left:18px;right:80px;color:#E4F0EE;font-size:15px;z-index:3}
 nav a.tab{border:1px solid var(--gold);border-radius:5px;padding:4px 12px}
 nav a.tab.on{background:var(--gold);color:var(--dark)}
 html{scroll-padding-top:64px}
 #gallery{display:none;background:#0d0d0d}
 #gallery iframe{display:block;width:100%;border:0}
-body.gal header.hero,body.gal main,body.gal footer{display:none}
+body.gal header.hero,body.gal main,body.gal footer,body.gal .banner{display:none}
 body.gal #gallery{display:block}
-.galcard{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between;background:var(--dark);color:#F1E6C8;border-radius:12px;padding:18px 22px;margin:0 0 18px}
+.galcard{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between;background:var(--dark);color:#E4F0EE;border-radius:12px;padding:18px 22px;margin:0 0 18px}
 .galcard h3{color:#fff;margin:0 0 2px}.galcard p{margin:0;font-size:15.5px}
 footer{margin-top:60px;padding:26px 0;text-align:center;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
 </style>
 </head>
 <body>
-<nav><div class="wrap"><strong>NICHOLAS VAUGHN</strong><a href="#about">About</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#contact">Contact</a><a class="tab" href="#cartography">Cartography Gallery</a><a class="navbtn" href="https://www.linkedin.com/in/nicholas-vaughn-gis">LinkedIn</a></div></nav>
+<nav><div class="wrap"><a class="home" href="#" title="Back to the home page"><strong>NICHOLAS VAUGHN</strong></a><a href="#about">About</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#contact">Contact</a><a class="tab" href="#cartography">Cartography Gallery</a><a class="navbtn" href="https://www.linkedin.com/in/nicholas-vaughn-gis">LinkedIn</a></div></nav>
 
+<img class="banner" src="header-image.jpg" alt="Aerial view of waves breaking on a sandy beach">
 <header class="hero"><div class="wrap herogrid"><div>
 <p class="role">GIS Professional · Orange County, CA</p>
 <h1>Nicholas Vaughn</h1>
@@ -164,7 +168,9 @@ footer{margin-top:60px;padding:26px 0;text-align:center;color:var(--muted);font-
       if (!frame.getAttribute('src')) frame.src = 'cartography.html?v=6'; // bump v after each gallery change so browsers skip old copies
       fit();
       window.scrollTo(0, 0);
-    } else if (h) {
+    } else if (!h) {
+      window.scrollTo(0, 0);
+    } else {
       const el = document.getElementById(h);
       if (el && el.tagName === 'SECTION') el.scrollIntoView();
     }
